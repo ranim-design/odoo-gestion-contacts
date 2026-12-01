@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_report_categories" model="ir.actions.report">
+        <field name="name">Contacts par categorie</field>
+        <field name="model">mon_module.category</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mon_module.report_category_document</field>
+        <field name="report_file">mon_module.report_category_document</field>
+        <field name="binding_model_id" ref="model_mon_module_category"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_category_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Liste des contacts par categorie</h2>
+
+                    <t t-foreach="docs" t-as="category">
+                        <div class="mt-4">
+                            <h3>
+                                <span t-field="category.name"/>
+                            </h3>
+
+                            <p>
+                                <strong>Description : </strong>
+                                <span t-field="category.description"/>
+                            </p>
+
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nom</th>
+                                        <th>Email</th>
+                                        <th>Telephone</th>
+                                        <th>Adresse</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr t-foreach="category.contact_ids" t-as="contact">
+                                        <td><span t-field="contact.id"/></td>
+                                        <td><span t-field="contact.name"/></td>
+                                        <td><span t-field="contact.email"/></td>
+                                        <td><span t-field="contact.phone"/></td>
+                                        <td><span t-field="contact.address"/></td>
+                                    </tr>
+
+                                    <tr t-if="not category.contact_ids">
+                                        <td colspan="5">
+                                            Aucun contact dans cette categorie.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Groupe des utilisateurs -->
+    <record id="group_contact_user" model="res.groups">
+        <field name="name">Utilisateur Contacts</field>
+    </record>
+
+    <!-- Groupe des responsables -->
+    <record id="group_contact_manager" model="res.groups">
+        <field name="name">Responsable Contacts</field>
+        <field name="implied_ids"
+               eval="[(4, ref('group_contact_user'))]"/>
+    </record>
+
+</odoo>

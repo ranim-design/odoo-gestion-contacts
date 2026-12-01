@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Vue formulaire du Dashboard -->
+    <record id="view_contact_dashboard_form" model="ir.ui.view">
+        <field name="name">mon_module.contact.dashboard.form</field>
+        <field name="model">mon_module.contact.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Tableau de bord des contacts" create="false" edit="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Tableau de bord des contacts</h1>
+                    </div>
+
+                    <group string="Statistiques des contacts" col="2">
+                        <field name="total_contacts" readonly="1"/>
+                        <field name="contacts_with_category" readonly="1"/>
+                        <field name="contacts_without_category" readonly="1"/>
+                        <field name="total_categories" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action Dashboard -->
+    <record id="action_contact_dashboard" model="ir.actions.act_window">
+        <field name="name">Tableau de bord</field>
+        <field name="res_model">mon_module.contact.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_contact_dashboard_form"/>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Menu Dashboard -->
+    <menuitem id="menu_contact_dashboard"
+              name="Tableau de bord"
+              parent="menu_mon_contact_root"
+              action="action_contact_dashboard"
+              sequence="1"/>
+
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_report_contacts" model="ir.actions.report">
+        <field name="name">Liste des contacts</field>
+        <field name="model">mon_module.contact</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mon_module.report_contact_document</field>
+        <field name="report_file">mon_module.report_contact_document</field>
+        <field name="binding_model_id" ref="model_mon_module_contact"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_contact_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Liste des contacts</h2>
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Telephone</th>
+                                <th>Adresse</th>
+                                <th>Categorie</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="docs" t-as="o">
+                                <td><span t-field="o.id"/></td>
+                                <td><span t-field="o.name"/></td>
+                                <td><span t-field="o.email"/></td>
+                                <td><span t-field="o.phone"/></td>
+                                <td><span t-field="o.address"/></td>
+                                <td><span t-field="o.category_id"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
